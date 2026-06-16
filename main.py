@@ -3,7 +3,7 @@ import ollama
 import pypdf
 
 def load_and_chunk_pdf(pdf_path, chunk_size=600, overlap=100):
-    # 1. Extract all text from the PDF pages
+    # Extract all text from the PDF pages
     reader = pypdf.PdfReader(pdf_path)
     full_text = ""
     for page in reader.pages:
@@ -14,7 +14,7 @@ def load_and_chunk_pdf(pdf_path, chunk_size=600, overlap=100):
     # Clean up messy newlines and extra spaces
     full_text = " ".join(full_text.split())
     
-    # 2. Slice text into overlapping chunks
+    # Slice text into overlapping chunks
     chunks = []
     start = 0
     while start < len(full_text):
